@@ -1,9 +1,9 @@
 import AxiosInstances from ".";
 
-const getMentorAvailability = async (mentorId, duration) => {
+const getMentorAvailability = async (mentorId, durationInMinutes) => {
   return await AxiosInstances.get(
-    `availability/${mentorId}?duration=${duration}`
+    `/availability/${mentorId}?durationInMinutes=${durationInMinutes}`
   );
 };
 
-export default  getMentorAvailability;
+export default { getMentorAvailability };

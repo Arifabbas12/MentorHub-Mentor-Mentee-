@@ -38,10 +38,9 @@ const getMentorAvailabilityForNext14Days = async (
     // Fetch the mentor's availability by userId
     const mentorAvailability = await AvailabilityModel.findOne({ userId });
 
+    // If mentor has no availability configured, return empty array gracefully
     if (!mentorAvailability) {
-      return next(
-        new ApiError(httpStatus.notFound, "Mentor availability not found.")
-      );
+      return [];
     }
 
     const { weeklyAvailability, unavailableDates } = mentorAvailability;
@@ -85,6 +84,8 @@ const getMentorAvailabilityForNext14Days = async (
 
     // Generate availability for the next 14 days
     const next14DaysAvailability = [];
+    const slotDuration = Number(durationInMinutes) || 30;
+
     for (let i = 0; i < 14; i++) {
       const currentDate = moment().add(i, "days").format("YYYY-MM-DD");
       const dayOfWeek = moment(currentDate).format("dddd").toLowerCase();
@@ -95,7 +96,7 @@ const getMentorAvailabilityForNext14Days = async (
       }
 
       // Get the mentor's availability for that day of the week
-      const dailyAvailability = weeklyAvailability[dayOfWeek];
+      const dailyAvailability = weeklyAvailability[dayOfWeek] || [];
       const slotsForDay = [];
 
       dailyAvailability.forEach((slot) => {
@@ -103,7 +104,7 @@ const getMentorAvailabilityForNext14Days = async (
           currentDate,
           slot.startTime,
           slot.endTime,
-          durationInMinutes
+          slotDuration
         );
 
         // Exclude slots that are already booked

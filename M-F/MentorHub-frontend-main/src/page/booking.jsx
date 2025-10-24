@@ -44,11 +44,12 @@ const Booking = () => {
   }, [id]);
 
   const onBookServiceClick = async () => {
+    if (!selectedSlot) return; // enforce selection
     const res = await booking.bookService({
       serviceId: id,
       dateAndTime: selectedSlot,
     });
-    handlePayment(res.data.order.id, (response) => {
+    handlePayment(res.data.order.id, () => {
       navigate("/success");
     });
   };
@@ -119,13 +120,13 @@ const Booking = () => {
             )}
 
             <Button
-              
               type="primary"
               block
               size="large"
+              disabled={!selectedSlot}
               onClick={onBookServiceClick}
             >
-              Book Session
+              {selectedSlot ? "Book Session" : "Select a time slot"}
             </Button>
           </Card>
         </div>

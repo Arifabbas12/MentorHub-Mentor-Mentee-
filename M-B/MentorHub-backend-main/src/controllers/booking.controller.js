@@ -8,6 +8,11 @@ const initiateBookingAndPayment = async (req, res, next) => {
   const { dateAndTime, serviceId } = req.body;
 
   const service = await serviceService.getServiceById(serviceId);
+  if (!service) {
+    return res
+      .status(httpStatus.badRequest)
+      .json({ success: false, message: "Service not found" });
+  }
 
   // Create a new booking
   const newBooking = await bookingService.createBooking({
