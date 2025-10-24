@@ -12,12 +12,14 @@ const config = require("./src/config");
 const { notFound, errorHandler } = require("./src/middleware/error");
 
 // Middleware to enable CORS (Cross-Origin Resource Sharing)
-app.use(cors(
-    origin=' http://localhost:3000',
-    credentials=true,
-    allowedHeaders=['Content-Type', 'Authorization'],
-    methods=['GET', 'POST', 'PUT', 'DELETE']
-));
+app.use(
+  cors({
+    origin: ["http://localhost:3000", "http://127.0.0.1:3000"],
+    credentials: true,
+    allowedHeaders: ["Content-Type", "Authorization"],
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+  })
+);
 
 // Middleware to parse incoming JSON requests
 app.use(express.json());
